@@ -97,6 +97,14 @@ export const TOOLS = [
     load: () => import('./compress.js'),
   },
   {
+    id: 'edit', category: 'optimize', name: 'Edit PDF', icon: 'edit', accepts: 'pdf',
+    description: 'Add or replace text, white-out, highlight, sign and annotate.',
+    longDescription: 'Edit your PDF: replace existing text, add text and dates, white-out content, highlight, draw boxes and arrows, and insert images or your signature.',
+    keywords: 'edit text change replace correct whiteout white-out redact cover highlight annotate sign signature draw arrow box date stamp insert image fill',
+    libs: ['pdfjs', 'pdflib'],
+    load: () => import('./edit.js'),
+  },
+  {
     id: 'watermark', category: 'optimize', name: 'Watermark PDF', icon: 'watermark', accepts: 'pdf',
     description: 'Add a text watermark to your PDF pages.',
     longDescription: 'Stamp text such as CONFIDENTIAL or DRAFT across your pages. Control size, colour, opacity and angle.',

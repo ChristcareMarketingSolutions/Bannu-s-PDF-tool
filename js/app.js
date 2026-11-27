@@ -184,6 +184,8 @@ async function openTool(id, files = null, { fromHistory = false } = {}) {
       registry,
       toast,
       setBusy: (b) => { state.busy = b; dlg.classList.toggle('is-busy', b); },
+      // A tool can ask to confirm before closing (e.g. unsaved edits): fn returns a message or null.
+      setCloseGuard: (fn) => { state.closeGuard = fn; },
     });
     $('#ws-back').focus();
   } catch (err) {
@@ -202,11 +204,14 @@ function destroyActive() {
   a.registry.revokeAll();
   state.active = null;
   state.busy = false;
+  state.closeGuard = null;
 }
 
 /** Close requested by the user (Back button, Esc). Goes through history when possible. */
 function requestClose() {
   if (state.busy && !window.confirm('Your file is still being processed. Close this tool anyway?')) return;
+  const guard = !state.busy && state.closeGuard?.();
+  if (guard && !window.confirm(guard)) return;
   if (history.state?.tool) history.back();
   else {
     closeWorkspace();

@@ -1083,3 +1083,55 @@ body:not(.is-ready) .tool-grid { min-height: 900px; }
 [data-theme="light"] .linkedin-link { color: var(--primary-hover); }
 [data-theme="light"] .chip.is-active .chip-count { background: rgba(30, 10, 70, 0.28); }
 [data-theme="light"] .tool-tag { color: var(--text-muted); }
+
+/* ---------- Edit PDF ---------- */
+.editor { display: grid; gap: 10px; min-width: 0; }
+.edit-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 6px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface, transparent); }
+.edit-tool { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 10px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--text); font: inherit; font-size: 0.85rem; cursor: pointer; }
+.edit-tool:hover { background: var(--primary-softer); }
+.edit-tool[aria-pressed="true"] { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); font-weight: 600; }
+.edit-tool:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.edit-tools-sep { width: 1px; align-self: stretch; margin: 2px 4px; background: var(--border); }
+@media (max-width: 720px) { .edit-tool-label { display: none; } .edit-tool { padding: 6px 8px; } }
+.edit-props { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 8px; border-radius: var(--radius-sm); background: var(--primary-softer); }
+.edit-props[hidden] { display: none; }
+.edit-props-title { font-size: 0.8rem; font-weight: 650; color: var(--text-muted); margin-right: 4px; }
+.edit-props .select { width: auto; min-height: 34px; padding-top: 4px; padding-bottom: 4px; }
+.edit-size { width: 76px; min-height: 34px; }
+.edit-color { width: 40px; height: 34px; padding: 2px; }
+.edit-hint { font-size: 0.82rem; color: var(--text-muted); margin: 0; min-height: 1.2em; }
+.edit-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 0.88rem; }
+.edit-page-label { display: inline-flex; align-items: center; gap: 6px; }
+.edit-page-input { width: 64px; min-height: 32px; padding: 2px 6px; }
+.edit-zoom-label { min-width: 48px; text-align: center; font-variant-numeric: tabular-nums; }
+.edit-stage { overflow: auto; max-height: 75vh; padding: 12px; border-radius: var(--radius-sm); background: color-mix(in srgb, var(--text) 8%, transparent); outline: none; }
+.edit-stage:focus-visible { box-shadow: 0 0 0 2px var(--primary); }
+.edit-page { position: relative; margin: 0 auto; background: #fff; box-shadow: 0 2px 14px rgba(0,0,0,0.18); user-select: none; -webkit-user-select: none; touch-action: pan-x pan-y; }
+.edit-page:not([data-tool="select"]):not([data-tool="replace"]) { cursor: crosshair; touch-action: none; }
+.edit-page[data-tool="text"], .edit-page[data-tool="date"] { cursor: text; }
+.edit-canvas, .edit-canvas canvas { position: absolute; inset: 0; display: block; }
+.edit-textlayer, .edit-layer, .edit-handles, .edit-svg { position: absolute; inset: 0; pointer-events: none; }
+.edit-svg { overflow: visible; }
+.edit-svg .edit-hit { pointer-events: stroke; cursor: move; }
+.edit-page[data-tool="replace"] .edit-textlayer { z-index: 3; }
+.edit-textitem { position: absolute; pointer-events: auto; padding: 0; border: 1px dashed rgba(124, 92, 196, 0.55); border-radius: 2px; background: rgba(124, 92, 196, 0.06); cursor: pointer; }
+.edit-textitem:hover, .edit-textitem:focus-visible { background: rgba(124, 92, 196, 0.2); border-style: solid; outline: none; }
+.edit-obj { position: absolute; pointer-events: auto; cursor: move; box-sizing: border-box; }
+.edit-whiteout { box-shadow: inset 0 0 0 1px rgba(124, 92, 196, 0.25); }
+.edit-highlight { opacity: 0.38; mix-blend-mode: multiply; }
+.edit-image img { display: block; width: 100%; height: 100%; pointer-events: none; }
+.edit-text { white-space: pre; padding: 0; margin: 0; min-width: 4px; min-height: 1em; }
+.edit-text.is-editing { cursor: text; outline: 1.5px dashed var(--primary); outline-offset: 2px; user-select: text; -webkit-user-select: text; background: rgba(255, 255, 255, 0.35); }
+.edit-text:empty::before { content: "Type here"; color: #999; }
+.edit-selection { position: absolute; border: 1.5px solid var(--primary); border-radius: 2px; pointer-events: none; }
+.edit-handle { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border: 2px solid var(--primary); border-radius: 50%; background: #fff; pointer-events: auto; cursor: nwse-resize; touch-action: none; }
+.edit-handle[data-handle="ne"], .edit-handle[data-handle="sw"] { cursor: nesw-resize; }
+.edit-handle[data-handle="p1"], .edit-handle[data-handle="p2"] { cursor: crosshair; }
+@media (pointer: coarse) { .edit-handle { width: 22px; height: 22px; margin: -11px 0 0 -11px; } }
+.edit-help { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 0.85rem; color: var(--text); }
+.sig-dialog { width: min(640px, calc(100vw - 32px)); }
+.sig-pad { display: block; width: 100%; aspect-ratio: 3 / 1; border: 1.5px dashed var(--border); border-radius: var(--radius-sm); background: #fff; touch-action: none; cursor: crosshair; }
+.sig-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0; }
+.sig-row .select { width: auto; }
+.tool-layout:has(.editor) { grid-template-columns: minmax(0, 1fr) 300px; }
+@media (max-width: 900px) { .tool-layout:has(.editor) { grid-template-columns: 1fr; } }

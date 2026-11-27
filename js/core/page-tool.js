@@ -26,6 +26,8 @@ import { friendlyMessage, isAbortError, logError } from './errors.js';
  * @param {{select?:boolean, rotate?:boolean, remove?:boolean, reorder?:boolean}} [cfg.features]
  * @param {'all'|'none'} [cfg.initialSelection]
  * @param {boolean} [cfg.noViewer]   hide the page grid (tools that don't need it)
+ * @param {(o: {doc:any, numPages:number, file:File, ctx:object, onChange:()=>void}) => {el:HTMLElement, doc:any, destroy:()=>void}} [cfg.editor]
+ *   replace the page grid with a custom component (used by Edit PDF)
  * @param {(viewer: PdfViewer) => HTMLElement[]} [cfg.toolbar]
  * @param {(api: object) => {el: HTMLElement, read: () => any, onViewerChange?: () => void}} cfg.options
  * @param {(job: object) => Promise<{files: {blob: Blob, name: string}[], message?: string, stats?: string[], note?: string}>} cfg.run
@@ -70,6 +72,9 @@ export function createPageTool(ctx, cfg) {
       Object.assign(state, { file, password, numPages });
       if (cfg.noViewer) {
         doc.destroy();
+      } else if (cfg.editor) {
+        // Custom main area (e.g. the PDF editor). It owns `doc` and must expose { el, doc, destroy() }.
+        state.viewer = cfg.editor({ doc, numPages, file, ctx, onChange: () => state.options?.onViewerChange?.() });
       } else {
         state.viewer = new PdfViewer({
           doc, numPages,
@@ -139,7 +144,7 @@ export function createPageTool(ctx, cfg) {
         password: state.password,
         numPages: state.numPages,
         viewer: state.viewer,
-        pages: state.viewer?.getPages(),
+        pages: state.viewer?.getPages?.(),
         options,
         progress: bar,
         signal: ctx.signal,
