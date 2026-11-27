@@ -1135,3 +1135,6 @@ body:not(.is-ready) .tool-grid { min-height: 900px; }
 .sig-row .select { width: auto; }
 .tool-layout:has(.editor) { grid-template-columns: minmax(0, 1fr) 300px; }
 @media (max-width: 900px) { .tool-layout:has(.editor) { grid-template-columns: 1fr; } }
+
+.target-box { display: grid; gap: 12px; padding: 14px; border: 1px solid var(--primary); border-radius: var(--radius-sm); background: var(--primary-softer); }
+.target-box[hidden] { display: none; }

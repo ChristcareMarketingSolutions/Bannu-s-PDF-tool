@@ -21,7 +21,7 @@ Created by **Subhash Vundavalli** · [LinkedIn](https://www.linkedin.com/in/subh
 | **PDF to Images** | Convert all or selected pages to PNG or JPG at 72–300 DPI. |
 | **Images to PDF** | JPG, PNG, WebP, GIF, BMP → one PDF. Page size (fit / A4 / Letter / Legal / A3), orientation and margins. Phone photos are automatically kept upright (EXIF orientation). |
 | **OCR PDF** | Recognises text on scanned pages (Tesseract.js, runs on your device). Output a **searchable PDF** — the original pages are untouched and an invisible text layer is added so you can search, select and copy — and/or a plain **.txt** file. Fast / Accurate / Small-print modes (200–400 DPI), skips pages that already contain text, handles rotated pages. |
-| **Compress PDF** | Three levels: lossless clean-up, image optimisation (keeps text sharp), or maximum compression (rasterise). |
+| **Compress PDF** | Four modes: lossless clean-up, image optimisation (keeps text sharp), maximum compression (rasterise; steps down in resolution if the first attempt isn't smaller), and **Target size** — enter a maximum (e.g. 50 MB) and it uses the gentlest step that fits: lossless clean-up → re-compress only as many photos as needed (largest first, from 94 % quality down) → optionally pages-to-images (300 DPI down). |
 | **Edit PDF** | Page editor: **replace existing text** (click a line → it is whited-out and an editable copy appears in a matching font and size), add text, **white-out**, highlight, boxes, lines, arrows, images, a drawn or uploaded **signature** and a **date stamp**. Move/resize/duplicate/delete, undo/redo, keyboard shortcuts, works on rotated pages, touch-friendly. Text uses the standard PDF fonts (Latin characters). White-out covers content visually; the covered text still exists in the file. |
 | **Watermark PDF** | Text watermark with font, colour, size, opacity, angle, centred or tiled layout, and page selection. |
 | **Page Numbers** | Six positions, five formats (`1`, `Page 1`, `Page 1 of 10`, `1 / 10`, `- 1 -`), start number, size, margin, colour, skip cover page, page ranges. **Reverse numbering** (count down). **Blank page detection** for digital and scanned PDFs (ignores scanner edges, punch holes, specks, show-through and dark scanner haze / vignettes / open-lid shadows; signed, initialled or stamped pages are not treated as blank); blank pages are badged in the viewer and can be corrected by clicking. Blank pages can be numbered normally, numbered with *“This page is intentionally left blank”*, left unnumbered (counted or not counted in the sequence), or removed from the PDF. |
@@ -88,7 +88,8 @@ GitHub Pages only serves the static app files (HTML/CSS/JS). It never receives y
 |---|---|---|
 | Light | Mark-and-sweep removal of unreachable objects + object streams | ✅ |
 | Recommended | Light + re-encodes embedded JPEG photos (≈62 % quality, max 1700 px) using the browser's image codecs | ✅ |
-| Strong | Renders each page to a JPEG (110 DPI) and rebuilds the PDF | ❌ |
+| Strong | Renders each page to a JPEG (110 DPI, stepping down if not smaller) and rebuilds the PDF | ❌ |
+| Target size | Gentlest of: clean-up → partial photo re-compression → pages to images, until under the chosen size | ✅ unless pages-to-images is needed |
 
 If the output isn't smaller, the original file is returned unchanged. The engine is isolated behind a strategy table, so a stronger engine (for example a WebAssembly build of qpdf or Ghostscript) can be plugged in later without touching the UI.
 
