@@ -15,6 +15,7 @@ Created by **Subhash Vundavalli** · [LinkedIn](https://www.linkedin.com/in/subh
 | **Merge PDF** | Combine multiple PDFs. Drag to reorder, add more files, remove files, set the output name. Shows size, page count and a first-page thumbnail for each file. |
 | **Split PDF** | Split by custom ranges (`1-5, 6-10, 11-`), every N pages, or one file per selected page. Multiple results download as a ZIP. |
 | **Extract Pages** | Select pages by clicking thumbnails or typing ranges (with All / None / Invert / Odd / Even helpers). Output as one PDF or one PDF per page. |
+| **Replace Pages** | Split-and-merge in one step: take pages out of a main PDF and put pages from one or more other PDFs in their place, or insert them before/after any page. Replacing the same number of pages swaps them one-for-one in position. Each page shows its paper size (A4, A3, A3 L…); inserted pages keep their own size and orientation. The main PDF is edited in place, so its bookmarks and links are kept. |
 | **Delete Pages** | Mark pages for removal (click or type), then export. Removal is done in place, so bookmarks, links and form fields on the remaining pages are kept. |
 | **Reorder Pages** | Drag-and-drop pages (mouse, touch or keyboard), reverse, reset, then export. |
 | **Rotate PDF** | Rotate single pages, selected pages or all pages by 90°/180°. Lossless (uses the PDF `/Rotate` attribute). |

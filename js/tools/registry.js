@@ -57,6 +57,14 @@ export const TOOLS = [
     load: () => import('./reorder.js'),
   },
   {
+    id: 'replace-pages', category: 'organize', name: 'Replace Pages', icon: 'swap', accepts: 'pdf',
+    description: 'Swap pages of a PDF with pages from another PDF (A4, A3…).',
+    longDescription: 'Split and merge in one step: take pages out of your main PDF and put pages from other PDFs in their place, or insert them anywhere. Mixed sizes are kept — an A3 drawing stays A3 inside an A4 report.',
+    keywords: 'replace swap substitute insert pages from another pdf combine split merge a3 a4 drawing revision update page',
+    libs: ['pdfjs', 'pdflib'],
+    load: () => import('./replace-pages.js'),
+  },
+  {
     id: 'rotate', category: 'organize', name: 'Rotate PDF', icon: 'rotate', accepts: 'pdf',
     description: 'Rotate individual pages or the entire document.',
     longDescription: 'Rotate single pages, selected pages or the whole document by 90° or 180°.',

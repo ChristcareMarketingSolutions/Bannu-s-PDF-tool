@@ -1138,3 +1138,56 @@ body:not(.is-ready) .tool-grid { min-height: 900px; }
 
 .target-box { display: grid; gap: 12px; padding: 14px; border: 1px solid var(--primary); border-radius: var(--radius-sm); background: var(--primary-softer); }
 .target-box[hidden] { display: none; }
+
+/* ------------------------------------------------------------------ */
+/* Replace Pages                                                      */
+/* ------------------------------------------------------------------ */
+.tool-layout:has(.rp-options) { grid-template-columns: minmax(0, 1fr) 400px; }
+.thumb-info {
+  display: inline-block; margin-left: 6px; padding: 0 5px; border-radius: 4px;
+  font-size: 0.68rem; font-weight: 700; line-height: 1.5; letter-spacing: 0.02em;
+  background: var(--primary-soft); color: var(--primary); vertical-align: 1px;
+}
+.rp-changes { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.rp-change { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); }
+.rp-change.is-active { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-softer); }
+.rp-change-head { display: flex; align-items: center; gap: 8px; }
+.rp-change-head .select { flex: 1; min-width: 0; }
+.rp-step { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--primary); color: var(--on-primary); font-size: 0.78rem; font-weight: 700; }
+.rp-change:not(.is-active) .rp-step { background: var(--border-strong); }
+.rp-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.rp-row .input { flex: 1; min-width: 90px; }
+.rp-row .select { flex: 1 1 100%; }
+.rp-word { flex: none; min-width: 64px; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); }
+.rp-src-fixed { font-size: 0.85rem; color: var(--text-muted); }
+.rp-error { margin: 0; font-size: 0.82rem; color: var(--error); }
+.rp-error:empty { display: none; }
+.rp-sources { display: grid; gap: 12px; }
+.rp-sources:empty { display: none; }
+.rp-sources + .dropzone-compact { margin-top: 0; }
+.rp-source { display: grid; gap: 8px; min-width: 0; }
+.rp-source-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.rp-letter { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 8px; background: #9a6311; color: #fff; font-weight: 800; }
+.rp-source-text { flex: 1; min-width: 0; }
+.rp-source-text p { margin: 0; }
+.rp-source-name { font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rp-strip { display: flex; gap: 8px; margin: 0; padding: 2px 2px 8px; list-style: none; overflow-x: auto; overscroll-behavior-x: contain; }
+.rp-strip li { flex: none; }
+.rp-page { display: grid; gap: 4px; justify-items: center; padding: 4px; border: 2px solid transparent; border-radius: 8px; background: none; cursor: pointer; color: var(--text); font: inherit; }
+.rp-page:hover { background: var(--surface-strong); }
+.rp-page:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+.rp-page.is-picked { border-color: #9a6311; background: color-mix(in srgb, #9a6311 10%, transparent); }
+.rp-frame { position: relative; display: grid; place-items: center; width: 64px; height: 84px; border-radius: 4px; background: var(--surface-strong); overflow: hidden; }
+.rp-frame img { max-width: 100%; max-height: 100%; box-shadow: var(--shadow-sm); background: #fff; }
+.rp-frame:not(.is-loaded) img { visibility: hidden; }
+.rp-order { position: absolute; top: 3px; right: 3px; display: none; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: #9a6311; color: #fff; font-size: 0.7rem; font-weight: 800; line-height: 18px; text-align: center; }
+.rp-page.is-picked .rp-order { display: block; }
+.rp-num { font-size: 0.75rem; font-weight: 650; color: var(--text-muted); white-space: nowrap; }
+.rp-num .thumb-info { margin-left: 3px; }
+.rp-summary { display: grid; gap: 8px; }
+.rp-summary .summary { margin: 0; }
+.rp-runs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.rp-run { padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border); font-size: 0.8rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.rp-run.is-insert { border-color: #9a6311; color: #9a6311; background: color-mix(in srgb, #9a6311 8%, transparent); }
+.tool-layout:has(.rp-options) .tool-side { position: static; }
+@media (max-width: 960px) { .tool-layout:has(.rp-options) { grid-template-columns: minmax(0, 1fr); } }

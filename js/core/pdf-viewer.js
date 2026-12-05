@@ -36,6 +36,8 @@ export class PdfViewer {
    * @param {{select?:boolean, rotate?:boolean, remove?:boolean, reorder?:boolean, selectBadge?:string, selectNoun?:string}} o.features
    *   `selectBadge` shows a text badge (e.g. "Blank") on selected pages instead of a tick;
    *   `selectNoun` replaces the word "selected" in the status line and screen-reader labels.
+   *   `removeLabel` replaces the "Will be removed" overlay text;
+   *   `onActivate(src)` replaces the default click behaviour of a thumbnail.
    * @param {'all'|'none'} [o.initialSelection]
    * @param {HTMLElement[]} [o.toolbarExtras]  tool-specific buttons for the toolbar
    * @param {(viewer: PdfViewer) => void} [o.onChange]
@@ -49,6 +51,7 @@ export class PdfViewer {
       id: `p${i}`, src: i, rotation: 0, selected: initialSelection === 'all', removed: false,
     }));
     this.thumbs = new Map(); // src -> {url, w, h}
+    this.pageInfo = null;    // optional src -> {short, long} label (e.g. paper size)
     this.queue = new RenderQueue(2);
     this.view = 'grid';
     this.thumbSizeIndex = numPages > 60 ? 1 : 2;
@@ -140,7 +143,7 @@ export class PdfViewer {
       img,
       f.select && !f.selectBadge ? h('span', { class: 'thumb-check', 'aria-hidden': 'true' }, icon('check', { size: 14, strokeWidth: '3' })) : null,
       f.select && f.selectBadge ? h('span', { class: 'thumb-badge', 'aria-hidden': 'true' }, f.selectBadge) : null,
-      f.remove ? h('span', { class: 'thumb-removed', 'aria-hidden': 'true' }, icon('trash', { size: 22 }), h('span', {}, 'Will be removed')) : null));
+      f.remove ? h('span', { class: 'thumb-removed', 'aria-hidden': 'true' }, icon('trash', { size: 22 }), h('span', {}, f.removeLabel || 'Will be removed')) : null));
 
     const actions = [];
     if (f.rotate) {
@@ -168,7 +171,7 @@ export class PdfViewer {
 
     const li = h('li', { class: 'thumb', dataset: { id: p.id } },
       main,
-      h('div', { class: 'thumb-bar' }, h('span', { class: 'thumb-num' }, String(p.src + 1)), h('span', { class: 'thumb-actions' }, actions)));
+      h('div', { class: 'thumb-bar' }, h('span', { class: 'thumb-num' }, String(p.src + 1), this.infoTag(p.src)), h('span', { class: 'thumb-actions' }, actions)));
     this.decorateThumb(li, p);
     this.observer.observe(li);
     const cached = this.thumbs.get(p.src);
@@ -208,7 +211,27 @@ export class PdfViewer {
     return (k2 / k1).toFixed(4);
   }
 
+  /** Small label after the page number (e.g. "A3"), set with setPageInfo(). */
+  infoTag(src) {
+    const info = this.pageInfo?.[src];
+    return info ? h('span', { class: 'thumb-info', title: info.long }, info.short) : null;
+  }
+
+  /** @param {{short:string, long:string}[]} info per original page index */
+  setPageInfo(info) {
+    this.pageInfo = info;
+    this.grid?.querySelectorAll('.thumb').forEach((li) => {
+      const p = this.pages.find((pg) => pg.id === li.dataset.id);
+      const num = li.querySelector('.thumb-num');
+      if (!p || !num) return;
+      num.querySelector('.thumb-info')?.remove();
+      const tag = this.infoTag(p.src);
+      if (tag) num.append(tag);
+    });
+  }
+
   onThumbActivate(p) {
+    if (this.features.onActivate) { this.features.onActivate(p.src); return; }
     if (this.features.select) this.toggleSelected(p);
     else if (this.features.remove) this.toggleRemoved(p);
     else { this.current = this.pages.indexOf(p); this.setView('page'); }
